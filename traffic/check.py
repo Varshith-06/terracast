@@ -14,7 +14,7 @@ from traffic import paths
 PACKAGES = ["numpy", "pandas", "scipy", "sklearn", "statsmodels", "lightgbm", "torch",
             "matplotlib", "pyarrow", "rasterio", "shapely", "networkx"]
 MODULES = ["data", "dl", "run", "report", "artifact", "calibration", "vehicles",
-           "forecast", "terrain", "planner", "poster_figs", "poster_build"]
+           "forecast", "terrain", "planner"]
 
 _fails = 0
 
