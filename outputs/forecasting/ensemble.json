@@ -5,20 +5,20 @@
     "GRU"
   ],
   "val_rmse_mean": {
-    "TCN": 18.128,
-    "Transformer": 18.405,
-    "GRU": 18.556,
-    "LSTM": 18.789,
-    "BiGRU-Attn(q)": 19.199,
-    "BiGRU-Attn": 19.954,
-    "TFT": 20.096,
-    "LightGBM": 20.164,
-    "ExtraTrees": 20.187,
-    "N-BEATS": 20.274,
-    "ARIMAX-Fourier (DHR)": 20.406,
-    "Ridge": 20.52,
-    "LightGBM(linear)": 20.544,
-    "RandomForest": 20.847,
-    "ARIMA": 21.157
+    "TCN": 17.948,
+    "Transformer": 18.2,
+    "GRU": 18.391,
+    "LSTM": 18.417,
+    "BiGRU-Attn(q)": 18.878,
+    "BiGRU-Attn": 18.963,
+    "TFT": 19.627,
+    "ExtraTrees": 19.914,
+    "LightGBM": 20.001,
+    "LightGBM(linear)": 20.074,
+    "N-BEATS": 20.08,
+    "ARIMAX-Fourier (DHR)": 20.224,
+    "Ridge": 20.348,
+    "RandomForest": 20.579,
+    "ARIMA": 20.885
   }
 }

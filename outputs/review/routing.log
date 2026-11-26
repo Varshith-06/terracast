@@ -1,0 +1,55 @@
+=== routing
+  routing 2024-01-01  maps cached 119
+  routing 2024-04-30  maps cached 1523
+  routing 2024-08-28  maps cached 2151
+  routing 2024-12-26  maps cached 2274
+  routing 2025-04-25  maps cached 2330
+  routing 2025-08-23  maps cached 2372
+  routing 2025-12-21  maps cached 2372
+                        stuck_pct  held_pct  sum_pct
+h model                                             
+3 Transformer                1.53      1.78     3.32
+  Ensemble(top3)             1.46      2.29     3.75
+  Ridge                      1.83      1.98     3.81
+  GRU-Ridge                  1.61      2.34     3.95
+  ARIMAX-Fourier (DHR)       1.58      2.40     3.98
+  TFT                        1.70      2.32     4.02
+  N-BEATS                    1.59      2.60     4.19
+  TCN                        1.43      2.77     4.20
+  GRU                        1.44      2.79     4.22
+  RandomForest               1.50      2.87     4.37
+  LSTM                       1.64      2.84     4.48
+  LightGBM                   1.65      2.91     4.56
+  Persistence                1.51      4.43     5.93
+  Climatology                4.39      1.94     6.33
+7 Climatology                4.35      1.93     6.28
+  Ridge                      3.06      4.15     7.22
+  ARIMAX-Fourier (DHR)       2.76      4.50     7.26
+  GRU-Ridge                  2.90      4.49     7.38
+  Transformer                2.19      5.69     7.87
+  Ensemble(top3)             2.43      5.60     8.03
+  GRU                        2.44      5.78     8.21
+  TFT                        2.71      5.52     8.22
+  RandomForest               2.80      5.54     8.35
+  N-BEATS                    3.01      5.37     8.38
+  LightGBM                   2.70      5.78     8.47
+  TCN                        2.51      6.13     8.64
+  LSTM                       2.57      6.76     9.33
+  Persistence                2.46      8.40    10.86
+pooled FP/yr at 3 and 7 days
+ h                        3     7
+rule                            
+ARIMAX-Fourier (DHR)  22.9  29.5
+Climatology           23.4  23.4
+Ensemble(top3)        22.3  34.6
+GRU                   24.8  35.5
+GRU-Ridge             24.0  31.4
+LSTM                  22.8  35.7
+LightGBM              25.6  32.5
+N-BEATS               24.1  32.4
+Persistence           30.4  45.8
+RandomForest          25.4  32.7
+Ridge                 23.2  31.2
+TCN                   23.9  36.1
+TFT                   23.2  35.7
+Transformer           19.7  34.6

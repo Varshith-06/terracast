@@ -1,0 +1,36 @@
+=== vci_routing
+  as assumed: maps 2136
+  track width -20%: maps 1726
+  track width +20%: maps 2141
+  track length -20%: maps 2160
+  track length +20%: maps 2133
+  vehicle mass -10%: maps 2149
+  vehicle mass +10%: maps 2147
+                    stuck_pct       held_pct       stuck_pct  held_pct
+planner              forecast today forecast today fewer_pct fewer_pct
+case              h                                                   
+as assumed        3      1.61  2.11     2.34  3.01     23.93     22.16
+                  7      2.90  3.96     4.49  5.79     26.83     22.48
+track length +20% 3      1.56  2.17     2.61  3.04     27.90     13.97
+                  7      2.76  4.00     4.59  5.75     30.93     20.26
+track length -20% 3      1.58  2.00     1.96  2.82     21.30     30.47
+                  7      2.83  3.87     4.80  5.60     26.99     14.29
+track width +20%  3      1.65  2.24     2.82  3.11     26.46      9.33
+                  7      2.80  4.00     4.91  5.72     30.09     14.20
+track width -20%  3      1.61  1.80     1.53  2.58     10.63     40.74
+                  7      2.53  3.46     4.21  5.21     27.04     19.18
+vehicle mass +10% 3      1.61  2.07     2.28  2.97     22.21     23.31
+                  7      2.91  3.91     4.32  5.73     25.75     24.60
+vehicle mass -10% 3      1.61  2.08     2.27  2.97     22.30     23.60
+                  7      2.95  3.91     4.36  5.71     24.53     23.65
+=== wear
+ln n (ours) {'D': {'follow': 5.5, 'wear_aware': 9.21}, 'E': {'follow': 6.82, 'wear_aware': 7.34}}
+sqrt n {'D': {'follow': 7.69, 'wear_aware': 9.47}, 'E': {'follow': 8.57, 'wear_aware': 8.82}}
+linear in n {'D': {'follow': 9.02, 'wear_aware': 9.89}, 'E': {'follow': 9.34, 'wear_aware': 9.47}}
+      curve band  follow  wear_aware
+ln n (ours)    D    5.50        9.21
+ln n (ours)    E    6.82        7.34
+     sqrt n    D    7.69        9.47
+     sqrt n    E    8.57        8.82
+linear in n    D    9.02        9.89
+linear in n    E    9.34        9.47

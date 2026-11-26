@@ -46,6 +46,12 @@ SLOW_FLOOR = 0.25                 # soil membership just above VCI1 (SLOW-GO, sl
 _NBRS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
 
 
+def wear_fraction(n):
+    """Share of the way from VCI1 to VCI50 that the n-th pass needs: ln(n)/ln(50). Only
+    the 1- and 50-pass points are published; traffic.review swaps this curve to test it."""
+    return np.log(n) / np.log(50.0)
+
+
 # ------------------------------------------------------------------ vehicles
 def representatives(fleet):
     """One planning vehicle per band: majority type, median VCI1 / VCI50; for the speed
@@ -90,7 +96,7 @@ class Grid:
         need = np.full(self.shape, vci1)
         if passes is not None:
             n = passes + 1.0
-            need = vci1 + (vci50 - vci1) * np.log(n) / np.log(50.0)
+            need = vci1 + (vci50 - vci1) * wear_fraction(n)
         mu = SLOW_FLOOR + (1 - SLOW_FLOOR) * np.clip((rc - need) / np.maximum(vci50 - need, 1e-6), 0, 1)
         mu = np.where(rc < need, 0.0, mu)
         return np.where(self.paved, 1.0, mu)
@@ -151,7 +157,7 @@ class Grid:
         s, c = (a.ravel()[cells] for a in self.static[k])
         need = None
         if passes is not None:
-            need = rep["vci1"] + (rep["vci50"] - rep["vci1"]) * np.log(passes.ravel()[cells] + 1.0) / np.log(50.0)
+            need = rep["vci1"] + (rep["vci50"] - rep["vci1"]) * wear_fraction(passes.ravel()[cells] + 1.0)
         v = M.speed(rci * self.decay.ravel()[cells], sin_t, rep, self.paved.ravel()[cells], need)
         return np.where(s > 0, v * c, 0.0)
 

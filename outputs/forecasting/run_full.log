@@ -1,6 +1,8 @@
-C:\Users\Varshith\Documents\meteorology\traffic\run.py:235: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+C:\Users\Varshith\Documents\terracast\traffic\run.py:236: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
   kpss_p = kpss(endog, regression="c", nlags="auto")[1]
-C:\Users\Varshith\Documents\meteorology\traffic\run.py:235: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+C:\Users\Varshith\AppData\Roaming\Python\Python314\site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+C:\Users\Varshith\Documents\terracast\traffic\run.py:236: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
   kpss_p = kpss(endog, regression="c", nlags="auto")[1]
 features: 128 tabular / 27 sequence
 origins: train 2498  val 730  test 724
@@ -9,44 +11,44 @@ test window: 2024-01-01 .. 2025-12-24
 [1/4] baselines
 [2/4] tabular
 [3/4] arima
-  ARIMA: order=(1, 0, 5)  AIC=21778.7  (87s)
-  ARIMAX-Fourier (DHR): order=(1, 0, 5)  AIC=21695.3  (117s)
+  ARIMA: order=(1, 0, 5)  AIC=21647.2  (67s)
+  ARIMAX-Fourier (DHR): order=(1, 0, 5)  AIC=21567.1  (78s)
 [4/4] deep (GPU)
   device: cuda  NVIDIA GeForce RTX 4060 Laptop GPU
-  LSTM         val=0.96729  params=229,895  29s
-  GRU          val=0.91661  params=176,775  19s
-  BiGRU-Attn   val=1.05856  params=464,833  33s
-  TCN          val=0.86460  params=123,463  62s
-  Transformer  val=0.90811  params=616,071  58s
-  N-BEATS      val=1.10273  params=761,875  31s
-  TFT          val=0.14946  params=1,157,811  553s
-  BiGRU-Attn(q) val=0.16092  params=465,219  135s
+  LSTM         val=0.94857  params=229,895  25s
+  GRU          val=0.90129  params=176,775  19s
+  BiGRU-Attn   val=1.00185  params=464,833  45s
+  TCN          val=0.85994  params=123,463  49s
+  Transformer  val=0.88978  params=616,071  47s
+  N-BEATS      val=1.08940  params=761,875  27s
+  TFT          val=0.14252  params=1,157,811  498s
+  BiGRU-Attn(q) val=0.15172  params=465,219  47s
 
 ensemble members (chosen on validation): ['TCN', 'Transformer', 'GRU']
 
 === test RMSE (kPa RCI) by horizon ===
 horizon                            1      3      7  skill@7%
 model                                                       
-Ensemble(top3)                  5.76  12.82  19.95      23.9
-TCN                             5.76  13.13  20.60      21.4
-Transformer                     5.86  13.00  20.63      21.3
-GRU                             6.14  13.51  20.81      20.6
-N-BEATS                         6.20  13.59  20.83      20.5
-BiGRU-Attn                      6.78  14.35  21.08      19.6
-TFT                             6.15  13.06  21.11      19.5
-Ridge                           6.37  13.98  21.96      16.2
-ARIMAX-Fourier (DHR)            5.76  14.05  22.32      14.9
-LightGBM(linear)                6.27  14.81  23.04      12.1
-LSTM                            7.84  17.81  23.20      11.5
-RandomForest                    6.57  14.89  23.58      10.0
-ExtraTrees                      6.93  15.64  23.86       9.0
-ARIMA                           5.85  14.72  25.11       4.2
-LightGBM                        6.26  14.76  25.15       4.0
-BiGRU-Attn(q)                   7.07  15.79  25.43       3.0
-Persistence                     6.79  15.33  26.21       0.0
-TFT P10 (safe rule)             8.47  19.20  32.76     -25.0
-Climatology                    34.65  34.54  33.83     -29.1
-BiGRU-Attn(q) P10 (safe rule)  12.56  28.32  43.44     -65.8
-SeasonalNaive365               53.08  52.95  52.50    -100.3
+TCN                             5.77  12.90  19.89      23.5
+Ensemble(top3)                  5.82  13.09  20.54      21.1
+N-BEATS                         6.15  13.50  20.68      20.5
+TFT                             6.05  12.83  21.18      18.6
+GRU                             6.14  13.98  21.85      16.0
+Ridge                           6.31  13.86  21.92      15.7
+ARIMAX-Fourier (DHR)            5.69  13.88  22.16      14.8
+BiGRU-Attn                      7.28  15.64  22.39      14.0
+LSTM                            7.05  15.46  22.58      13.2
+Transformer                     6.09  13.88  22.61      13.1
+LightGBM(linear)                6.23  14.48  23.87       8.2
+RandomForest                    6.55  14.93  23.89       8.2
+ExtraTrees                      6.84  15.54  24.03       7.6
+LightGBM                        6.33  14.51  24.84       4.5
+ARIMA                           5.78  14.53  24.89       4.3
+Persistence                     6.71  15.16  26.02       0.0
+TFT P10 (safe rule)             7.78  17.06  26.98      -3.7
+BiGRU-Attn(q)                   7.40  17.16  28.63     -10.0
+Climatology                    35.60  35.47  34.73     -33.5
+BiGRU-Attn(q) P10 (safe rule)  13.25  30.28  46.59     -79.1
+SeasonalNaive365               54.22  54.08  53.62    -106.1
 
-total 1159s -> outputs/results_full.csv
+total 930s -> C:\Users\Varshith\Documents\terracast\outputs\forecasting/results_full.csv

@@ -7,58 +7,58 @@ Test period **2024-01-01 - 2025-12-24** (724 rolling forecast origins), never se
 
 | model                         | h=1   | h=3   | h=7   | skill@7 (%) |
 |-------------------------------|------:|------:|------:|------------:|
-| Ensemble(top3)                |  5.76 | 12.82 | 19.95 |       23.90 |
-| TCN                           |  5.76 | 13.13 | 20.60 |       21.40 |
-| Transformer                   |  5.86 | 13.00 | 20.63 |       21.30 |
-| GRU                           |  6.14 | 13.51 | 20.81 |       20.60 |
-| N-BEATS                       |  6.20 | 13.59 | 20.83 |       20.50 |
-| BiGRU-Attn                    |  6.78 | 14.35 | 21.08 |       19.60 |
-| TFT                           |  6.15 | 13.06 | 21.11 |       19.50 |
-| Ridge                         |  6.37 | 13.98 | 21.96 |       16.20 |
-| ARIMAX-Fourier (DHR)          |  5.76 | 14.05 | 22.32 |       14.90 |
-| LightGBM(linear)              |  6.27 | 14.81 | 23.04 |       12.10 |
-| LSTM                          |  7.84 | 17.81 | 23.20 |       11.50 |
-| RandomForest                  |  6.57 | 14.89 | 23.58 |       10.00 |
-| ExtraTrees                    |  6.93 | 15.64 | 23.86 |        9.00 |
-| ARIMA                         |  5.85 | 14.72 | 25.11 |        4.20 |
-| LightGBM                      |  6.26 | 14.76 | 25.15 |        4.00 |
-| BiGRU-Attn(q)                 |  7.07 | 15.79 | 25.43 |        3.00 |
-| Persistence                   |  6.79 | 15.33 | 26.21 |        0.00 |
-| TFT P10 (safe rule)           |  8.47 | 19.20 | 32.76 |      -25.00 |
-| Climatology                   | 34.65 | 34.54 | 33.83 |      -29.10 |
-| BiGRU-Attn(q) P10 (safe rule) | 12.56 | 28.32 | 43.44 |      -65.80 |
-| SeasonalNaive365              | 53.08 | 52.95 | 52.50 |     -100.30 |
+| TCN                           |  5.77 | 12.90 | 19.89 |       23.50 |
+| Ensemble(top3)                |  5.82 | 13.09 | 20.54 |       21.10 |
+| N-BEATS                       |  6.15 | 13.50 | 20.68 |       20.50 |
+| TFT                           |  6.05 | 12.83 | 21.18 |       18.60 |
+| GRU                           |  6.14 | 13.98 | 21.85 |       16.00 |
+| Ridge                         |  6.31 | 13.86 | 21.92 |       15.70 |
+| ARIMAX-Fourier (DHR)          |  5.69 | 13.88 | 22.16 |       14.80 |
+| BiGRU-Attn                    |  7.28 | 15.64 | 22.39 |       14.00 |
+| LSTM                          |  7.05 | 15.46 | 22.58 |       13.20 |
+| Transformer                   |  6.09 | 13.88 | 22.61 |       13.10 |
+| LightGBM(linear)              |  6.23 | 14.48 | 23.87 |        8.20 |
+| RandomForest                  |  6.55 | 14.93 | 23.89 |        8.20 |
+| ExtraTrees                    |  6.84 | 15.54 | 24.03 |        7.60 |
+| LightGBM                      |  6.33 | 14.51 | 24.84 |        4.50 |
+| ARIMA                         |  5.78 | 14.53 | 24.89 |        4.30 |
+| Persistence                   |  6.71 | 15.16 | 26.02 |        0.00 |
+| TFT P10 (safe rule)           |  7.78 | 17.06 | 26.98 |       -3.70 |
+| BiGRU-Attn(q)                 |  7.40 | 17.16 | 28.63 |      -10.00 |
+| Climatology                   | 35.60 | 35.47 | 34.73 |      -33.50 |
+| BiGRU-Attn(q) P10 (safe rule) | 13.25 | 30.28 | 46.59 |      -79.10 |
+| SeasonalNaive365              | 54.22 | 54.08 | 53.62 |     -106.10 |
 
 
 ## Trafficability decision quality (tracked heavy / MBT)
 
 | model                         | GO/SLOW-GO/NO-GO accuracy % | macro F1 % | NO-GO recall % |
 |-------------------------------|----------------------------:|-----------:|---------------:|
-| TFT P10 (safe rule)           |                        85.2 |       69.0 |           91.4 |
-| GRU                           |                        83.6 |       67.9 |           64.0 |
-| BiGRU-Attn                    |                        83.4 |       67.6 |           61.9 |
-| Ridge                         |                        83.3 |       67.3 |           58.3 |
-| Transformer                   |                        82.7 |       66.8 |           54.0 |
-| BiGRU-Attn(q) P10 (safe rule) |                        82.9 |       65.9 |           79.1 |
-| ARIMAX-Fourier (DHR)          |                        82.9 |       65.8 |           59.0 |
-| Ensemble(top3)                |                        82.3 |       65.6 |           54.0 |
-| N-BEATS                       |                        82.2 |       64.9 |           56.1 |
-| LightGBM(linear)              |                        81.4 |       64.1 |           44.6 |
-| BiGRU-Attn(q)                 |                        82.0 |       63.7 |           57.6 |
-| RandomForest                  |                        81.1 |       63.7 |           41.0 |
-| TCN                           |                        80.7 |       63.4 |           39.6 |
-| SeasonalNaive365              |                        80.1 |       63.1 |           56.8 |
-| LSTM                          |                        80.5 |       62.7 |           37.4 |
-| Persistence                   |                        79.6 |       62.0 |           61.9 |
-| LightGBM                      |                        80.1 |       61.9 |           42.4 |
-| ExtraTrees                    |                        80.2 |       61.8 |           33.8 |
-| TFT                           |                        79.7 |       60.1 |           42.4 |
-| Climatology                   |                        78.0 |       55.3 |           21.6 |
-| ARIMA                         |                        75.1 |       49.2 |            5.8 |
+| ExtraTrees                    |                        91.0 |       76.3 |           80.4 |
+| Ensemble(top3)                |                        91.6 |       76.0 |           83.5 |
+| RandomForest                  |                        91.2 |       75.6 |           81.7 |
+| Transformer                   |                        91.3 |       75.5 |           82.6 |
+| TFT                           |                        90.9 |       75.4 |           80.0 |
+| LightGBM                      |                        90.7 |       75.0 |           80.9 |
+| Ridge                         |                        91.0 |       75.0 |           79.6 |
+| LSTM                          |                        90.2 |       74.8 |           78.7 |
+| TCN                           |                        91.0 |       74.8 |           83.0 |
+| GRU                           |                        91.3 |       74.7 |           83.9 |
+| BiGRU-Attn                    |                        90.3 |       74.5 |           79.6 |
+| BiGRU-Attn(q) P10 (safe rule) |                        90.5 |       74.3 |           93.0 |
+| N-BEATS                       |                        90.6 |       74.2 |           79.6 |
+| LightGBM(linear)              |                        90.5 |       74.1 |           80.4 |
+| BiGRU-Attn(q)                 |                        89.2 |       72.3 |           76.1 |
+| ARIMAX-Fourier (DHR)          |                        89.4 |       71.8 |           74.8 |
+| ARIMA                         |                        87.0 |       67.8 |           73.5 |
+| TFT P10 (safe rule)           |                        90.7 |       67.5 |           93.5 |
+| Climatology                   |                        89.8 |       65.8 |           79.6 |
+| SeasonalNaive365              |                        86.0 |       62.7 |           80.4 |
+| Persistence                   |                        88.5 |       61.7 |           86.5 |
 
 
 ## Best model per horizon
 
-- **h=1**: ARIMAX-Fourier (DHR) - RMSE 5.76 kPa, MAE 2.74, R2 0.9942, skill vs persistence +15.2%
-- **h=3**: Ensemble(top3) - RMSE 12.82 kPa, MAE 6.94, R2 0.9714, skill vs persistence +16.4%
-- **h=7**: Ensemble(top3) - RMSE 19.95 kPa, MAE 12.44, R2 0.9308, skill vs persistence +23.9%
+- **h=1**: ARIMAX-Fourier (DHR) - RMSE 5.69 kPa, MAE 2.54, R2 0.9941, skill vs persistence +15.2%
+- **h=3**: TFT - RMSE 12.83 kPa, MAE 5.90, R2 0.9702, skill vs persistence +15.4%
+- **h=7**: TCN - RMSE 19.89 kPa, MAE 11.97, R2 0.9283, skill vs persistence +23.5%
